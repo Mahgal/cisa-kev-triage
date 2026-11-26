@@ -1,0 +1,20 @@
+CISA KEV triage - 2026-11-25 batch (BOD 26-04)
+10 CVEs, 4 product families
+
+PRODUCT                                VERSION      VERDICT
+-------------------------------------- ------------ ------------
+Mitel MiCollab                         10.2         EXPOSED
+  CVEs: CVE-2026-133275, CVE-2026-133303, CVE-2026-133311, CVE-2026-133323, CVE-2026-133324
+  Fixed: 10.3.0.18 + KB000129195  Deadline: 2026-11-28
+Xen Orchestra                          5.213.0      EXPOSED
+  CVEs: CVE-2026-133469
+  Fixed: 5.213.1 (xo-server)  Deadline: 2026-11-28
+HPE Juniper Session Smart Conductor    7.1.7        PATCHED
+  Fixed: 7.1.7
+Danfoss AK-SM 800A                     4.2          PATCHED
+  Fixed: 4.2
+Acme Example Server                    1.0          NOT IN BATCH
+  Not among the 4 families in this batch
+
+Summary: 2 EXPOSED, 2 PATCHED, 1 NOT IN BATCH, 0 errors (5 rows)
+Earliest deadline among exposed: 2026-11-28
