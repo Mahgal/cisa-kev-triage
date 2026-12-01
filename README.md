@@ -2,9 +2,11 @@
 
 ![cisa-kev-triage demo output](demo.png)
 
-For admins triaging CISA's 2026-11-25 KEV batch, `cisa-kev-triage` checks a `product,version` CSV against all 10 CVEs and prints EXPOSED / PATCHED verdicts with fixed versions and deadlines, and the bundled 5-row demo runs in a median of 63.99 ms over 7 local runs.
+For admins triaging CISA's 2026-11-25 KEV batch, `cisa-kev-triage` checks a `product,version` CSV against all 10 CVEs and prints EXPOSED / PATCHED verdicts with fixed versions and deadlines, and the bundled 5-row demo runs in a median of 0.0609 s over 7 local runs (measured 2026-12-01).
 
 ## Why now
+
+**Status 2026-12-01:** the 2026-11-28 remediate-by date has passed for 8 of the 10 CVEs; CVE-2025-41450 (Danfoss) and CVE-2026-133311 (Mitel) remain due **2026-12-09**. If this checker still prints EXPOSED for your inventory, you are past deadline on the first group and inside the final week on the second.
 
 On 2026-11-25 CISA added 10 actively exploited vulnerabilities to its Known Exploited Vulnerabilities (KEV) catalog under BOD 26-04. The remediate-by date is **2026-11-28** for all of them except CVE-2025-41450 and CVE-2026-133311, which are due **2026-12-09**. If you run any of these four product families, you have days, not weeks, to know which hosts are below the fixed version:
 
@@ -99,7 +101,7 @@ This tool does **version matching only**. It never scans a live host, never logs
 python3 tests/run_tests.py
 ```
 
-15 tests cover exposed and patched matches, unknown products, malformed CSV rows, the exactly-fixed-version boundary, and empty inventories.
+18 tests cover exposed and patched matches, unknown products, malformed CSV rows, the exactly-fixed-version boundary, and empty inventories.
 
 ## License
 

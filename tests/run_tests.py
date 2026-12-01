@@ -101,6 +101,24 @@ class TestVerdicts(unittest.TestCase):
         row = verdict_for("  mitel   MICOLLAB ", " 10.2 ")
         self.assertEqual(row["verdict"], "EXPOSED")
 
+    def test_leading_v_version_is_parsed(self):
+        self.assertEqual(
+            verdict_for("HPE Juniper Session Smart Conductor", "v7.1.7")["verdict"],
+            "PATCHED",
+        )
+
+    def test_juniper_below_lowest_branch_is_exposed(self):
+        self.assertEqual(
+            verdict_for("Juniper Session Smart Router", "6.9.9")["verdict"],
+            "EXPOSED",
+        )
+
+    def test_duplicate_rows_are_counted_per_row(self):
+        _, summary = triage.evaluate_rows(
+            [("Mitel MiCollab", "10.2"), ("Mitel MiCollab", "10.2")], FAMILIES
+        )
+        self.assertEqual(summary["EXPOSED"], 2)
+
 
 class TestCsvHandling(unittest.TestCase):
     def test_malformed_rows_become_errors_not_crashes(self):
